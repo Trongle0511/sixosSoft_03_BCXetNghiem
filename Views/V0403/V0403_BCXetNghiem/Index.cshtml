@@ -1,0 +1,146 @@
+﻿@{
+	ViewData["NonSixOs"] = true;
+}
+
+<link rel="stylesheet" href="~/dist/css/CSS0403/CSS0403_BCTongSoXetNghiem.css">
+
+<link rel="stylesheet" href="~/dist/lib/bootstrap-datepicker/dist/css/bootstrap-datepicker.min.css">
+
+<div class="row" >
+<div class="container_goiKham left">
+	<div class="row" style="padding:0;">
+		<div style="width: 100%; padding:0;">
+			<label class="form-label">Giai đoạn</label>
+			<select id="selectGiaiDoan" class="form-select">
+				<option value="Nam">Năm</option>
+				<option value="Quy">Quý</option>
+				<option value="Thang">Tháng</option>
+				<option value="Ngay" selected>Ngày</option> <!-- Thêm selected vào đây -->
+			</select>
+		</div>
+	</div>
+
+	<!-- Container chứa Năm và Quý (dùng width 48%) -->
+	<div id="selectContainer"
+		 style="margin: 5px auto; display: flex; padding:0;justify-content: flex-start; align-items: flex-start; ">
+		<!-- Năm và Quý sẽ được thêm vào đây -->
+	</div>
+
+
+	<div class="row" style="padding:0;">
+		<div style="width: 100%;padding:0;">
+			<label class="form-label">Từ ngày</label>
+			<div class="input-group">
+				<input type="text"
+					   class="form-control date-input"
+					   id="ngayTuNgay"
+					   name="TuNgay"
+					   value="@DateTime.Now.ToString("dd-MM-yyyy")"
+					   placeholder="dd-mm-yyyy"
+					   autocomplete="off" />
+				<span class="input-group-text cursor-pointer datepicker-trigger">
+					<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6c757d">
+						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+					</svg>
+				</span>
+			</div>
+			<span class="text-danger"></span>
+		</div>
+		<div style="width: 100%; margin-bottom:8px;padding:0;">
+			<label class="form-label">Đến ngày</label>
+			<div class="input-group">
+				<input type="text"
+					   class="form-control date-input"
+					   id="ngayDenNgay"
+					   name="DenNgay"
+					   value="@DateTime.Now.ToString("dd-MM-yyyy")"
+					   placeholder="dd-mm-yyyy"
+					   autocomplete="off" />
+				<span class="input-group-text cursor-pointer datepicker-trigger">
+					<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6c757d">
+						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+					</svg>
+				</span>
+			</div>
+			<span class="text-danger"></span>
+		</div>
+		<label style="padding:0;">
+			<button id="btnFilter" class="btn btn-outline-primary mb-3">
+				<i class="bi bi-funnel"></i> Lọc danh sách
+			</button>
+		</label>
+	</div>
+	<div class="row export-buttons">
+		<button id="btnExportPDFGoiKham" class="btn btn-outline-danger mb-3" @(ViewBag.quyenVaiTro.Xuat ? "" : "disabled")>
+			<i class="bi bi-file-earmark-pdf"></i> Xuất PDF
+		</button>
+		<button id="btnExportExcelGoiKham" class="btn btn-outline-success mb-3" @(ViewBag.quyenVaiTro.Xuat ? "" : "disabled")>
+			<i class="bi bi-file-earmark-excel"></i> Xuất Excel
+		</button>
+	</div>
+
+</div>
+		<div class="container_goiKham right">
+			<!-- Thêm spinner -->
+			<div id="loadingSpinner" class="text-center" style="display: none; margin: 20px 0;">
+				<div class="spinner-border text-primary" role="status">
+					<span class="visually-hidden">Loading...</span>
+				</div>
+				<p>Đang tải dữ liệu...</p>
+			</div>
+
+
+			<div class="table-wrapper">
+				<table id="tblHoatDongKham" style="width:98%; margin: auto; table-layout: fixed;" cellpadding="8">
+					<thead>
+						<tr>
+							<th style="width:5%">STT</th>
+							<th style="width:30%">Tên xét nghiệm</th>
+							<th style="width:15%">Viện phí</th>
+							<th style="width:15%">Dịch vụ</th>
+							<th style="width:15%">Khám chuyên khoa</th>
+							<th style="width:20%">Tổng</th>
+						</tr>
+					</thead>
+					<tbody>
+						<!-- Dữ liệu sẽ được render bằng JS bên dưới -->
+					</tbody>
+				</table>
+
+			</div>
+			<div class="phan_trang">
+				<div class="d-flex">
+					<label class="form-label" style="font-size:1rem !important;">Số bản ghi mỗi trang:</label>
+					<select id="pageSizeSelect" style="font-size:1rem !important;" class="form-select">
+						<option value="10">10</option>
+						<option value="20">20</option>
+						<option value="50">50</option>
+						<option value="100">100</option>
+					</select>
+				</div>
+				<div style="display:flex; align-items:center; ">
+					<nav aria-label="Page navigation">
+						<ul class ="pagination" id="pagination">
+
+						</ul>
+					</nav>
+					<div class="text-center" style="margin-left: 2px">
+						<span id="pageInfo"></span>
+					</div>
+				</div>
+			</div>
+
+		</div>
+</div>
+@section Scripts {
+	<script src="~/dist/lib/bootstrap-datepicker/dist/js/bootstrap-datepicker.min.js" defer></script>
+	<script src="~/dist/lib/bootstrap-datepicker/dist/locales/bootstrap-datepicker.vi.min.js" defer></script>
+	<script src="~/dist/lib/toastr/build/toastr.min.js" defer></script>
+	<script src="~/dist/js/BienChung.js"></script>
+	<script src="~/dist/js/JS0403/JS0403_BCTongSoXetNghiem/JS0403_BCTongSoXetNghiem.js"></script>
+	<script src="~/dist/js/JS0403/JS0403_BCTongSoXetNghiem/JS0403TimeDate.js"></script>
+	<script src="~/dist/js/JS0403/JS0403_BCTongSoXetNghiem/JS0403XuatExcel.js"></script>
+	<script src="~/dist/js/JS0403/JS0403_BCTongSoXetNghiem/JS0403XuatPDF.js"></script>
+}
+
+

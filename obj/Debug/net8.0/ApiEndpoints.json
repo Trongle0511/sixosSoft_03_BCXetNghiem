@@ -1,0 +1,34 @@
+[
+  {
+    "ContainingType": "SIDTheoKhoaPhongController",
+    "Method": "GetSIDTheoKhoaPhong",
+    "RelativePath": "api/BCXetNghiemBenhNhan",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "SixOs_Soft_demo_01.Models.M0403_BCXetNghiem.DTO0403.BCXetNghiemRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SixOs_Soft_demo_01.Controllers.C0403.C0403_XuatBCXetNghiemPDF",
+    "Method": "ExportPDF",
+    "RelativePath": "api/xuatbcpdf/exportpdf",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "SixOs_Soft_demo_01.Models.M0403_BCXetNghiem.DTO0403.ExportRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  }
+]
